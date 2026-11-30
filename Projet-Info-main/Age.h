@@ -3,8 +3,8 @@
  
 #include "bibli.h"
  
-#define NB_GENRES 3   // 0 = homme, 1 = femme, 2 = genre non relevé
-#define NB_TYPES  3   // 0 = conducteur, 1 = passager, 2 = piéton
+#define NB_GENRES 3   
+#define NB_TYPES  3   
  
 // Un chaînon = un âge.
 // nb[g][t] = nombre de personnes de cet âge, de genre g et de type t.
