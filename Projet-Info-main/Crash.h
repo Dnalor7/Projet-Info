@@ -20,7 +20,7 @@ typedef struct Vehicule{
 
 typedef struct AvlCrash{
     int hauteur;
-    int cle;
+    char cle[13];//information de l'accident
     Vehicule *vehicule;
     struct AvlCrash *gauche;
     struct AvlCrash *droit;
