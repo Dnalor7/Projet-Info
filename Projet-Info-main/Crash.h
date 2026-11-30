@@ -26,4 +26,7 @@ typedef struct AvlCrash{
     struct AvlCrash *droit;
 }AvlCrash;
 
+//Lit le fichier, construit l'AVL et lance le menu de recherche
+
+void modeCrashData(const char *cheminCsv);
 #endif
