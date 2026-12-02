@@ -4,13 +4,7 @@
 #define NB_COLONNES 9
 #define TAILLE_LIGNE 256
 
-static int numLigne = 1;   // pour afficher la ligne fautive dans les erreurs
-
-// Affiche une erreur et arrête le programme
-static void erreur(const char *message) {
-    fprintf(stderr, "Erreur ligne %d : %s\n", numLigne, message);
-    exit(1);
-}
+static int nbIgnorees = 0;      // lignes inutilisables sautées
 
 // Convertit convertir une chaîne de caractères en nombre entier. Si le champ est vide, renvoie la valeur par défaut.
 static int nombre(const char *champ, int defaut) {
@@ -40,7 +34,6 @@ static int decouper(char *ligne, char *champs[]) {
 static int lireTexte(FILE *f, char *buf) {
     do {
         if (fgets(buf, TAILLE_LIGNE, f) == NULL) return 0; // Vérifie si la ligne récupérer est nul  
-        numLigne++;
         buf[strcspn(buf, "\r\n")] = '\0'; // enlève le retour à la ligne (\r inclus, fichiers Windows)
     } while (buf[0] == '\0');
     return 1;
@@ -55,54 +48,69 @@ void sauterEntete(FILE *f) {
     }
 }
 
+// Lit la prochaine ligne UTILISABLE du fichier et la range dans l.
+// Renvoie 0 à la fin du fichier.
+//  - Ligne inutilisable (colonnes manquantes, année hors 2005-2024,
+//    identifiant invalide) : on la saute et on passe à la suivante.
+//  - Valeur codée inconnue (type, gravité, genre, trajet) : on garde la
+//    ligne, le champ est juste considéré comme "non renseigné".
 int lireLigne(FILE *f, Ligne *l) {
     char buf[TAILLE_LIGNE];
     char *champs[NB_COLONNES];
     int type, gravite, genre, naiss;
 
-    if (!lireTexte(f, buf)) return 0;
+    while (lireTexte(f, buf)) {
 
-    if (decouper(buf, champs) < NB_COLONNES)
-        erreur("il manque des colonnes");
+        // --- Ligne inutilisable : on la saute ---
+        if (decouper(buf, champs) < NB_COLONNES) {
+            nbIgnorees++;
+            continue;
+        }
 
-    // On repart d'une structure vide : tous les tableaux sont à 0
-    memset(l, 0, sizeof(Ligne));
+        // On repart d'une structure vide : tous les tableaux sont à 0
+        memset(l, 0, sizeof(Ligne));
 
-    // --- Champs obligatoires : on vérifie qu'ils sont valides ---
-    type    = nombre(champs[4], -1);
-    gravite = nombre(champs[5], -2);
-    genre   = nombre(champs[6], -3);
-    naiss   = nombre(champs[7], -4);
+        l->annee       = nombre(champs[0], 0);
+        l->collisionId = nombre(champs[1], 0);
+        l->vehiculeId  = nombre(champs[2], 0);
 
-    l->annee       = nombre(champs[0], 0);
-    l->collisionId = nombre(champs[1], -5);
-    l->vehiculeId  = nombre(champs[2], -6);
-    l->trajet      = nombre(champs[8], 0);
-    
-    if (l->annee < 2005 || l->annee > 2024) erreur("année invalide");
-    if (l->collisionId < 1)                 erreur("collision_id invalide");
-    if (l->vehiculeId < 1 )                 erreur("vehicule_id invalide");
-    if (type < 0 || type > 3)               erreur("user_type invalide");   // 0 = non renseigné, accepté
-    if (gravite < 1 || gravite > 4)         erreur("severity invalide");
-    if (l->trajet < -1)                     erreur("trajet invalide");
-    
-    // --- Champs non obligatoires : valeur par défaut si vide ---
-    l->emplacement = nombre(champs[3], 0);
+        if (l->annee < ANNEE_DEBUT || l->annee > ANNEE_FIN
+            || l->collisionId < 1 || l->vehiculeId < 1) {
+            nbIgnorees++;
+            continue;
+        }
 
-    // Tableaux "interrupteurs" : on met 1 dans la bonne case
-    if (type != 0)
-        l->type[type - 1] = 1;       // sinon : type non renseigné, les trois cases restent à 0
-    l->gravite[gravite - 1] = 1;
-    if (genre == 1 || genre == 2)
-        l->genre[genre - 1] = 1;     // sinon : genre non relevé, les deux cases restent à 0
+        // --- Champs codés : valeur inconnue = "non renseigné" ---
+        type    = nombre(champs[4], 0);
+        gravite = nombre(champs[5], 0);
+        genre   = nombre(champs[6], 0);
+        naiss   = nombre(champs[7], 0);
 
-    // Âge = année de l'accident - année de naissance (-1 si inconnu)
-    if (naiss > 1900 && naiss <= l->annee)
-        l->age = l->annee - naiss;
-    
-    else{
-        l->age = -1;
+        l->emplacement = nombre(champs[3], 0);
 
+        l->trajet = nombre(champs[8], 0);
+        if (l->trajet < 0) l->trajet = 0;              // -1 ou autre : non renseigné
+
+        // Tableaux "interrupteurs" : on met 1 dans la bonne case.
+        // Si la valeur est inconnue, toutes les cases restent à 0.
+        if (type >= 1 && type <= 3)
+            l->type[type - 1] = 1;
+        if (gravite >= 1 && gravite <= 4)
+            l->gravite[gravite - 1] = 1;
+        if (genre == 1 || genre == 2)
+            l->genre[genre - 1] = 1;
+
+        // Âge = année de l'accident - année de naissance (-1 si inconnu)
+        if (naiss > 1900 && naiss <= l->annee)
+            l->age = l->annee - naiss;
+        else
+            l->age = -1;
+
+        return 1;                                      // ligne trouvée
     }
-    return 1;
+
+    // Fin du fichier
+    if (nbIgnorees > 0)
+        printf("(%d lignes inutilisables ignorees dans le fichier)\n", nbIgnorees);
+    return 0;
 }
