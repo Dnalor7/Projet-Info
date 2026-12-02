@@ -82,7 +82,7 @@ int lireLigne(FILE *f, Ligne *l) {
     if (l->annee < 2005 || l->annee > 2024) erreur("année invalide");
     if (l->collisionId < 1)                 erreur("collision_id invalide");
     if (l->vehiculeId < 1 )                 erreur("vehicule_id invalide");
-    if (type < 1 || type > 3)               erreur("user_type invalide");
+    if (type < 0 || type > 3)               erreur("user_type invalide");   // 0 = non renseigné, accepté
     if (gravite < 1 || gravite > 4)         erreur("severity invalide");
     if (l->trajet < -1)                     erreur("trajet invalide");
     
@@ -90,7 +90,8 @@ int lireLigne(FILE *f, Ligne *l) {
     l->emplacement = nombre(champs[3], 0);
 
     // Tableaux "interrupteurs" : on met 1 dans la bonne case
-    l->type[type - 1] = 1;
+    if (type != 0)
+        l->type[type - 1] = 1;       // sinon : type non renseigné, les trois cases restent à 0
     l->gravite[gravite - 1] = 1;
     if (genre == 1 || genre == 2)
         l->genre[genre - 1] = 1;     // sinon : genre non relevé, les deux cases restent à 0
