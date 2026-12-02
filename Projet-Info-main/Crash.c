@@ -97,9 +97,6 @@ static AvlCrash *equilibrer(AvlCrash *a) {
 
 static AvlCrash *creerNoeud(long long cle) {
     AvlCrash *n = allouer(sizeof(AvlCrash));
-    if(n == NULL){
-        exit(2);
-    }
     n->cle = cle;
     n->hauteur = 1;
     n->vehicules = NULL;
@@ -145,9 +142,6 @@ static Vehicule *trouverVehicule(AvlCrash *accident, int id, int trajet) {
     }
 
     v = allouer(sizeof(Vehicule));
-    if (v == NULL){
-        exit(3);
-    }
     v->id = id;
     v->trajet = (char)trajet;           // purpose de la 1ère ligne lue pour ce véhicule
     v->victimes = NULL;
@@ -161,9 +155,6 @@ static Vehicule *trouverVehicule(AvlCrash *accident, int id, int trajet) {
 // Ajoute une victime à la fin de la liste du véhicule (CAS 3)
 static void ajouterVictime(Vehicule *v, const Ligne *l) {
     Victime *n = allouer(sizeof(Victime));
-    if( n == NULL){
-        exit(4);
-    }
     Victime *p;
 
     n->age     = (short)l->age;
@@ -233,7 +224,7 @@ static const char *texteGravite(int g) {
         case 2: return "Tue";
         case 3: return "Blesse grave";
         case 4: return "Blesse leger";
-        default: return "?";
+        default: return "Inconnu";
     }
 }
 
@@ -351,7 +342,7 @@ void modeCrashData(const char *cheminCsv) {
 
     if (f == NULL) {
         fprintf(stderr, "Impossible d'ouvrir le fichier %s\n", cheminCsv);
-        exit(5);
+        exit(1);
     }
 
     racine = construireArbre(f);
