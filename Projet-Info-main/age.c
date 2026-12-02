@@ -1,4 +1,3 @@
-
 #include "bibli.h"
 #include "csv.h"
 #include "Age.h"
@@ -90,15 +89,23 @@ static int construireListe(FILE *f, ChainonAge **tete) {
             
             continue;
         }
- 
+
+        // Type non renseigné (user_type = 0) : les trois cases sont à 0,
+        // on ne sait pas dans quelle colonne la mettre -> on l'ignore
+        if (l.type[0] == 0 && l.type[1] == 0 && l.type[2] == 0) {
+            ignores++;
+            continue;
+        }
+
         // Genre : 0 homme, 1 femme, 2 non relevé (les deux cases à 0)
         if (l.genre[0] == 1)      g = 0;
         else if (l.genre[1] == 1) g = 1;
         else                      g = 2;
  
         // Type : 0 conducteur, 1 passager, 2 piéton
+        // On est sûr qu'une case vaut 1 (le cas "aucune" est éliminé plus haut)
         t = 0;
-        while (t < NB_TYPES - 1 && l.type[t] != 1) {
+        while (l.type[t] != 1) {
             t++;
         }
  
@@ -310,10 +317,9 @@ void modeAgeData(const char *cheminCsv) {
     fclose(f);
  
     if (ignores > 0) {
-        printf("(%d personnes ignorees : age inconnu)\n", ignores);
+        printf("(%d personnes ignorees : age ou type non renseigne)\n", ignores);
     }
  
     menu(tete);                              // 2) l'utilisateur consulte
     libererListe(tete);                      // 3) on nettoie
 }
-     
