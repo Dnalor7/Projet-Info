@@ -241,7 +241,7 @@ static const char *texteType(int t) {
         case 1: return "Conducteur";
         case 2: return "Passager";
         case 3: return "Pieton";
-        default: return "?";
+        default: return "Inconnu";
     }
 }
 
