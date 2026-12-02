@@ -21,8 +21,7 @@ int main(int argc, char *argv[]) {
             modeYearData(argv[1]);
             break;
         case 2:
-            printf("pas encore\n");
-            //modeAgeData(argv[1]);
+            modeAgeData(argv[1]);
             break;
         case 3:
             modeCrashData(argv[1]);
