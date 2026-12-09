@@ -69,20 +69,27 @@ static AvlCrash *equilibrer(AvlCrash *a) {
     int eq;
 
     majHauteur(a);
-    eq = hauteur(a->gauche) - hauteur(a->droit);
+    eq = hauteur(a->droit) - hauteur(a->gauche);
 
-    if (eq > 1) {                                        // trop lourd à gauche
-        if (hauteur(a->gauche->gauche) < hauteur(a->gauche->droit))
-            a->gauche = rotationGauche(a->gauche);       // cas gauche-droite
-        return rotationDroite(a);
-    }
-    if (eq < -1) {                                       // trop lourd à droite
-        if (hauteur(a->droit->droit) < hauteur(a->droit->gauche))
-            a->droit = rotationDroite(a->droit);         // cas droite-gauche
+    if (eq > 1) { // trop lourd à droite
+        int eqDroit = hauteur(a->droit->droit) - hauteur(a->droit->gauche);
+
+        if (eqDroit < 0)
+            a->droit = rotationDroite(a->droit); // cas fis droit trop lourd à gauche
+
         return rotationGauche(a);
     }
+
+    if (eq < -1) { // trop lourd à gauche
+        int eqGauche = hauteur(a->gauche->droit) - hauteur(a->gauche->gauche);
+
+        if (eqGauche > 0)
+            a->gauche = rotationGauche(a->gauche); // cas fils gache trop lourd à droite 
+
+        return rotationDroite(a);
+    }
+
     return a;
-}
 
 
 //  Construction de l'arbre
