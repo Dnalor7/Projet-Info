@@ -3,10 +3,6 @@
 #include "Crash.h"
 
 
-// =====================================================================
-//  Outils
-// =====================================================================
-
 // Arrête le programme si une allocation a échoué
 static void *allouer(size_t taille) {
     void *p = malloc(taille);
@@ -34,9 +30,7 @@ static char retrouverCode(const int tab[], int taille) {
 }
 
 
-// =====================================================================
 //  AVL : hauteur et rotations
-// =====================================================================
 
 static int hauteur(AvlCrash *a) {
     if (a == NULL) return 0;
@@ -91,10 +85,7 @@ static AvlCrash *equilibrer(AvlCrash *a) {
 }
 
 
-// =====================================================================
 //  Construction de l'arbre
-// =====================================================================
-
 static AvlCrash *creerNoeud(long long cle) {
     AvlCrash *n = allouer(sizeof(AvlCrash));
     if(n == NULL){
@@ -202,10 +193,7 @@ static AvlCrash *construireArbre(FILE *f) {
 }
 
 
-// =====================================================================
 //  Recherche et affichage
-// =====================================================================
-
 static AvlCrash *rechercher(AvlCrash *a, long long cle) {
     while (a != NULL && a->cle != cle) {
         if (cle < a->cle) a = a->gauche;
@@ -313,10 +301,8 @@ static void menu(AvlCrash *racine) {
 }
 
 
-// =====================================================================
-//  Libération de la mémoire
-// =====================================================================
 
+//  Libération de la mémoire
 static void libererArbre(AvlCrash *a) {
     Vehicule *v, *vSuiv;
     Victime *p, *pSuiv;
@@ -341,10 +327,7 @@ static void libererArbre(AvlCrash *a) {
 }
 
 
-// =====================================================================
 //  Point d'entrée du mode CRASH_DATA
-// =====================================================================
-
 void modeCrashData(const char *cheminCsv) {
     FILE *f = fopen(cheminCsv, "r");
     AvlCrash *racine;
