@@ -69,10 +69,10 @@ static AvlCrash *equilibrer(AvlCrash *a) {
     int eq;
 
     majHauteur(a);
-    eq = hauteur(a->gauche) - hauteur(a->droite);
+    eq = hauteur(a->gauche) - hauteur(a->droit);
 
     if (eq > 1) { // trop lourd à gauche
-        int eqGauche = hauteur(a->gauche->gauche) - hauteur(a->gauche->droite);
+        int eqGauche = hauteur(a->gauche->gauche) - hauteur(a->gauche->droit);
         
         if (eqGauche < 0)
             a->gauche = rotationGauche(a->gauche); // cas fis gauche trop lourd à droite
@@ -81,10 +81,10 @@ static AvlCrash *equilibrer(AvlCrash *a) {
     }
 
     if (eq < -1) { // trop lourd à droite
-        int eqDroit = hauteur(a->droite->gauche) - hauteur(a->droite->droite);
+        int eqDroit = hauteur(a->droit->gauche) - hauteur(a->droite->droit);
 
         if (eqDroit > 0)
-            a->droite = rotationDroite(a->droite); // cas fils droit trop lourd à gauche 
+            a->droit = rotationDroite(a->droit); // cas fils droit trop lourd à gauche 
 
         return rotationGauche(a);
     }
