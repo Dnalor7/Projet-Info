@@ -81,7 +81,7 @@ static AvlCrash *equilibrer(AvlCrash *a) {
     }
 
     if (eq < -1) { // trop lourd à droite
-        int eqDroit = hauteur(a->droit->gauche) - hauteur(a->droite->droit);
+        int eqDroit = hauteur(a->droit->gauche) - hauteur(a->droit->droit);
 
         if (eqDroit > 0)
             a->droit = rotationDroite(a->droit); // cas fils droit trop lourd à gauche 
@@ -90,7 +90,7 @@ static AvlCrash *equilibrer(AvlCrash *a) {
     }
 
     return a;
-
+}
 
 //  Construction de l'arbre
 static AvlCrash *creerNoeud(long long cle) {
