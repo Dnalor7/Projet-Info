@@ -246,7 +246,7 @@ static void afficherPyramide(ChainonAge *tete, int vue, int filtreType, int filt
     printf("\nTotal affiche : %d personnes (100%% = ce total)\n", total);
 }
    
-static void viderClavier(void) {
+static void viderClavier(void) { // vide le buffer pour pas entrer dans une boucle infinié
     int c;
     do {
         c = getchar();
@@ -279,7 +279,7 @@ static int demander(const char *question, int min, int max) {
 }
 
 
-static void menu(ChainonAge *tete) {
+static void menu(ChainonAge *tete) { // affichage intrface 
     int vue = -1;
     int filtreType, filtreGenre;
  
