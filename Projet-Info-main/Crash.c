@@ -99,7 +99,7 @@ static AvlCrash *creerNoeud(long long cle) {
         exit(2);
     }
     n->cle = cle;
-    n->hauteur = 1;
+    n->hauteur = 0;
     n->vehicules = NULL;
     n->gauche = NULL;
     n->droit = NULL;
