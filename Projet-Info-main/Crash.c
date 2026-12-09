@@ -42,7 +42,7 @@ static int max(int x, int y) {
     return y;
 }
 
-static void majHauteur(AvlCrash *a) {
+static void majHauteur(AvlCrash *a) { //Met a jour la hauteur de l'arbre
     a->hauteur = 1 + max(hauteur(a->gauche), hauteur(a->droit));
 }
 
