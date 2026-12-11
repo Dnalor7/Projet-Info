@@ -158,13 +158,6 @@ static double pourcentage(int valeur, int total) {
 }
 
 
-
-
-
-
-
-
-   
 static void afficherPyramide(ChainonAge *tete, int vue, int filtreType, int filtreGenre) {
     ChainonAge *c;
     int nbCol = (vue == VUE_GENRE) ? 2 : 3;
@@ -210,14 +203,10 @@ static void afficherPyramide(ChainonAge *tete, int vue, int filtreType, int filt
         printf("%3d ans ", c->age);
  
         if (vue == VUE_GENRE) {
-            // hommes a gauche, femmes a droite
-           // dessinerBarre(longueurBarre(v[0], vMax), 1);
             printf(" %5.1f%% | %5.1f%% ", pourcentage(v[0], total), pourcentage(v[1], total));
-           // dessinerBarre(longueurBarre(v[1], vMax), 0);
         } else {
             for (col = 0; col < 3; col++) {
                 printf("| %5.1f%% ", pourcentage(v[col], total));
-              //  dessinerBarre(longueurBarre(v[col], vMax), 0);
                 printf(" ");
             }
         }
