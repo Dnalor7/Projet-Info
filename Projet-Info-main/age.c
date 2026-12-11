@@ -4,7 +4,6 @@
 #define AUCUN          -1   // "pas de filtre"
 #define VUE_GENRE       1   // colonnes = hommes / femmes
 #define VUE_TYPE        2   // colonnes = conducteur / passager / pieton
-#define LARGEUR_BARRE  12   // longueur maximale d'une barre de '#'
  
 static const char *NOM_GENRE[2] = {"Hommes", "Femmes"};
 static const char *NOM_TYPE[3]  = {"Conducteur", "Passager", "Pieton"};
