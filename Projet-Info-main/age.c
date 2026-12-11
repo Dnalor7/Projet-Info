@@ -163,27 +163,7 @@ static double pourcentage(int valeur, int total) {
 
 
 
-static int longueurBarre(int valeur, int valeurMax) { 
-    int n;
- 
-    if (valeurMax == 0) return 0;
-    n = valeur * LARGEUR_BARRE / valeurMax;
-    if (valeur > 0 && n == 0) n = 1;
-    return n;
-}
 
-// versLaGauche = 1 : la barre est collee a droite (elle "pousse" vers la gauche).
-static void dessinerBarre(int n, int versLaGauche) {
-    int i;
- 
-    if (versLaGauche) {
-        for (i = n; i < LARGEUR_BARRE; i++) putchar(' ');
-    }
-    for (i = 0; i < n; i++) putchar('#');
-    if (!versLaGauche) {
-        for (i = n; i < LARGEUR_BARRE; i++) putchar(' ');
-    }
-}
    
 static void afficherPyramide(ChainonAge *tete, int vue, int filtreType, int filtreGenre) {
     ChainonAge *c;
